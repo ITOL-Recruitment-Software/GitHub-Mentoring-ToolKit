@@ -1,100 +1,101 @@
-# GitHub Mentoring ToolKit
+# GitHub Knowledge Hub
 
-**A GitHub mentoring resource repository for authorised ITOL Recruitment Software development and mentoring activities.**
+A central information hub for ITOL Git and GitHub mentoring. It brings together practical explanations, workflow guides, repository documentation advice, command references and safe learning activities in one searchable resource.
 
-## About
+The hub is designed for students and developers who need to understand Git concepts, work confidently with GitHub and follow the practices used in collaborative software projects.
 
-| Property     | Details                                   |
-| ------------ | ----------------------------------------- |
-| Project Name | GitHub Mentoring ToolKit                  |
-| Organisation | ITOL Recruitment Software                 |
-| Maintainer   | Darren van der Velde                      |
-| Copyright    | © 2026                                    |
-| License      | ITOL Recruit Proprietary Software License |
+## Information available
 
-## Purpose
+### Git fundamentals
+- Version control concepts and the relationship between Git and GitHub.
+- Local Git installation and configuration.
+- Repository setup, working trees, staging and commits.
+- Branches, status, diffs and commit history.
 
-The GitHub Mentoring ToolKit repository provides a central location for maintaining resources, documentation, templates, and supporting materials related to GitHub mentoring.
+### GitHub collaboration
+- GitHub Flow and team collaboration.
+- Remotes, pushing and pulling changes.
+- Pull requests, code review and merging.
+- Merge conflicts and protected branches.
 
-The repository is intended to support consistent mentoring practices and help developers and learners understand GitHub workflows, repository management, project documentation, and collaborative development.
+### Project documentation
+- Writing useful project README files.
+- Organising repository folders and files.
+- Managing ignored files with `.gitignore`.
+- Using GitHub Issues and Projects to organise work.
 
-## Objectives
+### Advanced Git and team practices
+- Recovering from common commit mistakes.
+- Reset, revert, cherry-pick, merge and rebase.
+- Tags, releases and GitHub Actions.
+- Repository safeguards and development best practices.
 
-The toolkit is intended to support the following areas:
+### Guided practice
+- Branch and commit exercises.
+- Merge conflict activities.
+- Pull-request and merge simulations.
+- A simulated terminal for practising Git commands.
 
-* GitHub profile and repository improvement.
-* Repository documentation and README development.
-* Git fundamentals and version control workflows.
-* Issues, pull requests, branches, and code reviews.
-* Project organisation and roadmap planning.
-* Software development best practices.
-* Consistent mentoring documentation and resources.
+## Important behaviour
 
-The exact contents and capabilities depend on the materials maintained in this repository.
+The terminal and practice activities are educational simulations. They do not execute commands on a visitor's computer or modify a real Git repository.
 
-## Intended Audience
+The Toolkit Helper uses locally defined educational responses. It is not connected to a live AI model or external chat service, and chat content is not sent to an AI provider.
 
-This repository is intended for authorised personnel involved in ITOL mentoring and software development activities, including:
+## Technology
 
-* GitHub mentors.
-* Developers.
-* Learners participating in mentoring.
-* Authorised internal contributors.
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS 4
+- React Router
+- Framer Motion
+- Lucide React icons
 
-## Recommended GitHub Workflow
+## Requirements
 
-The following workflow is recommended when working on software projects supported by the toolkit.
+- Node.js 24.x
+- npm
 
-1. Create a GitHub issue describing the task or improvement.
-2. Create a dedicated branch for the work.
-3. Implement the changes in small, understandable commits.
-4. Test the changes and review the documentation.
-5. Open a pull request describing the implementation.
-6. Review and address feedback.
-7. Merge the approved pull request into the main branch.
-8. Update relevant documentation when necessary.
+## Run locally
 
-## Repository Maintenance
+```bash
+git clone https://github.com/ITOL-Recruitment-Software/GitHub-Mentoring-ToolKit.git
+cd GitHub-Mentoring-ToolKit
+npm install
+npm run dev
+```
 
-To keep the toolkit consistent and useful:
+Vite prints the local development URL after the server starts.
 
-* Keep documentation accurate and easy to understand.
-* Use clear file names and descriptive headings.
-* Review resources periodically.
-* Avoid committing credentials, API keys, or confidential information.
-* Follow the repository's access permissions and contribution procedures.
-* Document significant changes when appropriate.
+## Quality checks
 
-## Security and Confidentiality
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-All contributors must protect confidential company information and personal information.
+A GitHub Actions workflow runs lint and a production build for pull requests into `main` and pushes to `main`.
 
-Do not commit passwords, access tokens, API keys, private keys, session secrets, database credentials, or other sensitive information.
+## Project structure
 
-Only authorised individuals should access or distribute restricted company resources.
+```text
+src/
+  components/    Shared layout, navigation, terminal, helper and practice components
+  data/          Navigation sections and practice configuration
+  pages/         Git and GitHub information pages and learning activities
+  App.tsx        Application routes and persistent shell
+public/          Static assets and public configuration examples
+.github/         Repository workflows and contribution guidance
+```
 
-## Ownership
+## Contributing
 
-This repository and its original materials are intended for authorised ITOL Recruitment Software activities.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Work on a focused branch, preserve existing information routes, run lint and build, and submit a pull request with a concise summary.
 
-Ownership of the repository's contents is subject to applicable agreements, intellectual property rights, and the relevant rights of third-party content owners.
+## Security and ownership
 
-Access to this repository does not automatically grant permission to copy, redistribute, publish, or commercially use its contents.
+This project is intended for authorised ITOL Recruitment Software mentoring activities. Do not commit credentials or confidential learner or company data. Review [LICENSE](./LICENSE) for the applicable proprietary terms. Access to this repository does not grant permission to redistribute or commercially reuse its contents.
 
-## License
-
-This repository is intended to be distributed under the ITOL Recruit Proprietary Software License.
-
-All rights reserved. Unauthorised copying, modification, distribution, publication, sublicensing, or commercial use is prohibited except where expressly permitted in writing by the applicable rights holder.
-
-Refer to the `LICENSE` file in the repository for the complete terms.
-
-## Maintainer
-
-**Darren van der Velde**
-
-ITOL Recruitment Software
-
-Copyright © 2026.
-
-All rights reserved.
+Maintainer: Darren van der Velde  
+Copyright © 2026 ITOL Recruitment Software.

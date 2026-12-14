@@ -79,28 +79,32 @@ export default function Sidebar({ searchQuery, setSearchQuery }: SidebarProps) {
 
   const NavContent = () => (
     <>
-      <div className="p-4 border-b border-[var(--color-github-border)]">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-[var(--color-github-accent)] flex items-center justify-center">
-            <GitBranch size={18} className="text-white" />
-          </div>
-          <div>
-            <h1 className="text-sm font-bold leading-tight">GitHub Mentor</h1>
-            <p className="text-[10px] text-[var(--color-github-muted)]">Official Training Manual</p>
-          </div>
-        </div>
-        <div className="relative">
+      <div className="shrink-0 border-b border-[var(--color-github-border)] p-4">
+        <NavLink to="/" onClick={() => setMobileOpen(false)} className="mb-4 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-400/10 text-blue-300">
+            <BookMarked size={19} />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-semibold leading-tight text-[var(--color-github-text)]">GitHub Knowledge Hub</span>
+            <span className="mt-1 block truncate text-[10px] text-[var(--color-github-muted)]">ITOL developer resources</span>
+          </span>
+        </NavLink>
+        <label className="relative block">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-github-muted)]" />
           <input
-            type="text"
-            placeholder="Search sections..."
+            type="search"
+            aria-label="Search the knowledge hub"
+            placeholder="Search knowledge base..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#0d1117] border border-[var(--color-github-border)] rounded-md focus:outline-none focus:border-[var(--color-github-blue)] text-[var(--color-github-text)] placeholder:text-[var(--color-github-muted)]"
+            className="w-full rounded-lg border border-[var(--color-github-border)] bg-[#0d1117] py-2 pl-9 pr-3 text-sm text-[var(--color-github-text)] placeholder:text-[var(--color-github-muted)] focus:border-[var(--color-github-blue)] focus:outline-none"
           />
-        </div>
+        </label>
       </div>
-      <nav className="flex-1 overflow-y-auto p-2 space-y-3">
+      <nav aria-label="Knowledge hub navigation" className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2 space-y-3">
+        {groups.length === 0 && (
+          <p className="px-3 py-6 text-sm text-[var(--color-github-muted)]">No matching topics. Try another search.</p>
+        )}
         {groups.map((group) => (
           <div key={group.name}>
             <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-github-muted)]">
@@ -116,10 +120,10 @@ export default function Sidebar({ searchQuery, setSearchQuery }: SidebarProps) {
                     end={section.path === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
+                      `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
                         isActive
-                          ? 'bg-[var(--color-github-accent)]/15 text-[var(--color-github-accent)] font-medium'
-                          : 'text-[var(--color-github-muted)] hover:bg-[#161b22] hover:text-[var(--color-github-text)]'
+                          ? 'bg-blue-400/10 font-medium text-blue-200'
+                          : 'text-[var(--color-github-muted)] hover:bg-white/[0.04] hover:text-[var(--color-github-text)]'
                       }`
                     }
                   >
@@ -132,6 +136,9 @@ export default function Sidebar({ searchQuery, setSearchQuery }: SidebarProps) {
           </div>
         ))}
       </nav>
+      <div className="shrink-0 border-t border-[var(--color-github-border)] px-4 py-3">
+        <p className="text-[10px] leading-5 text-[var(--color-github-muted)]">A shared reference for learning, mentoring and development practice.</p>
+      </div>
     </>
   )
 
@@ -139,17 +146,23 @@ export default function Sidebar({ searchQuery, setSearchQuery }: SidebarProps) {
     <>
       <button
         type="button"
-        className="lg:hidden fixed top-3 left-3 z-50 p-2 rounded-md bg-[#161b22] border border-[var(--color-github-border)]"
-        onClick={() => setMobileOpen((o) => !o)}
-        aria-label="Toggle menu"
+        className="fixed left-3 top-3 z-50 rounded-lg border border-[var(--color-github-border)] bg-[#161b22] p-2 lg:hidden"
+        onClick={() => setMobileOpen((open) => !open)}
+        aria-label="Toggle navigation"
+        aria-expanded={mobileOpen}
       >
         {mobileOpen ? <X size={18} /> : <Menu size={18} />}
       </button>
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMobileOpen(false)} />
+        <button
+          type="button"
+          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-label="Close navigation"
+        />
       )}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-40 h-screen w-72 flex flex-col bg-[#0d1117] border-r border-[var(--color-github-border)] transition-transform lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-40 flex h-full w-72 shrink-0 flex-col border-r border-[var(--color-github-border)] bg-[#0d1117] transition-transform lg:static lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

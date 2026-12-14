@@ -2,6 +2,34 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Users, Monitor, Terminal } from 'lucide-react'
 import SectionLayout from '../components/SectionLayout'
 
+const comparison = [
+  {
+    label: 'Git',
+    eyebrow: 'ON YOUR COMPUTER',
+    description: 'The version-control tool that remembers how your project changes over time.',
+    points: ['Track edits and snapshots', 'Create branches to experiment safely', 'Review history and restore earlier work'],
+    icon: Code2,
+    tone: 'text-emerald-300',
+    surface: 'bg-emerald-400/10',
+  },
+  {
+    label: 'GitHub',
+    eyebrow: 'ONLINE WITH YOUR TEAM',
+    description: 'The platform where Git repositories can be shared, reviewed, and worked on together.',
+    points: ['Share repositories remotely', 'Discuss changes with pull requests and issues', 'Coordinate work and automate checks'],
+    icon: Cloud,
+    tone: 'text-sky-300',
+    surface: 'bg-sky-400/10',
+  },
+]
+
+const steps = [
+  { number: '01', title: 'Edit', detail: 'Make a change to your project files.', icon: Laptop },
+  { number: '02', title: 'Commit', detail: 'Save a useful checkpoint with Git.', icon: GitCommitHorizontal },
+  { number: '03', title: 'Push', detail: 'Send your commits to the remote repository.', icon: Cloud },
+  { number: '04', title: 'Review', detail: 'Collaborate on a pull request before merging.', icon: GitPullRequest },
+]
+
 export default function Intro() {
   return (
     <SectionLayout
