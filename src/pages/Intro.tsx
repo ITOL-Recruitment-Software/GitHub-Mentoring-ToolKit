@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Users, Monitor, Terminal } from 'lucide-react'
+import { ArrowRight, BookOpen, Users, Monitor, Terminal, Cloud } from 'lucide-react'
 import SectionLayout from '../components/SectionLayout'
 
 const comparison = [
