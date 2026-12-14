@@ -1,22 +1,46 @@
-# GitHub Mentoring ToolKit
+# GitHub Knowledge Hub
 
-A browser-based Git and GitHub learning toolkit for ITOL mentoring sessions. It combines guided lessons, interactive practice activities, a simulated Git terminal, and a contextual helper panel in a responsive dark interface.
+A central information hub for ITOL Git and GitHub mentoring. It brings together practical explanations, workflow guides, repository documentation advice, command references and safe learning activities in one searchable resource.
 
-## What is included
+The hub is designed for students and developers who need to understand Git concepts, work confidently with GitHub and follow the practices used in collaborative software projects.
 
-- Beginner-friendly introduction to Git, GitHub, repository history, and GitHub Flow.
-- Lessons covering local setup, repositories, branching, status, staging, commits, remotes, pull requests, merges, conflicts, tags, releases, and recovery workflows.
-- Reference material for README files, `.gitignore`, issues, projects, repository structure, GitHub Actions, common mistakes, and good practices.
-- Interactive practice activities for branches, commit messages, merge conflicts, and pull-request review.
-- A shared simulated terminal that keeps its practice state while navigating between lessons.
-- A responsive Toolkit Helper with suggested questions and locally defined educational replies.
-- Searchable sidebar navigation, a starter workflow lab, and a not-found page for unknown routes.
+## Information available
+
+### Git fundamentals
+- Version control concepts and the relationship between Git and GitHub.
+- Local Git installation and configuration.
+- Repository setup, working trees, staging and commits.
+- Branches, status, diffs and commit history.
+
+### GitHub collaboration
+- GitHub Flow and team collaboration.
+- Remotes, pushing and pulling changes.
+- Pull requests, code review and merging.
+- Merge conflicts and protected branches.
+
+### Project documentation
+- Writing useful project README files.
+- Organising repository folders and files.
+- Managing ignored files with `.gitignore`.
+- Using GitHub Issues and Projects to organise work.
+
+### Advanced Git and team practices
+- Recovering from common commit mistakes.
+- Reset, revert, cherry-pick, merge and rebase.
+- Tags, releases and GitHub Actions.
+- Repository safeguards and development best practices.
+
+### Guided practice
+- Branch and commit exercises.
+- Merge conflict activities.
+- Pull-request and merge simulations.
+- A simulated terminal for practising Git commands.
 
 ## Important behaviour
 
-The terminal is an educational simulator. It does not execute commands on the visitor's computer or change a real repository. The starter lab is also a visual learning exercise.
+The terminal and practice activities are educational simulations. They do not execute commands on a visitor's computer or modify a real Git repository.
 
-The helper panel currently uses predefined responses. It is not connected to a live AI model or external chat service, and it does not send chat content to an AI provider. A real AI integration would need a secure server-side endpoint, server-held credentials, rate limiting, privacy guidance, and error handling before it should be enabled.
+The Toolkit Helper uses locally defined educational responses. It is not connected to a live AI model or external chat service, and chat content is not sent to an AI provider.
 
 ## Technology
 
@@ -57,17 +81,17 @@ A GitHub Actions workflow runs lint and a production build for pull requests int
 
 ```text
 src/
-  components/    Shared layout, navigation, terminal, chat, and practice components
-  data/          Sidebar section data and practice configuration
-  pages/          Lesson, reference, and practice screens
-  App.tsx         Application routes and persistent shell
-public/           Static assets and public configuration examples
-.github/workflows/ Automated pull-request and main-branch checks
+  components/    Shared layout, navigation, terminal, helper and practice components
+  data/          Navigation sections and practice configuration
+  pages/         Git and GitHub information pages and learning activities
+  App.tsx        Application routes and persistent shell
+public/          Static assets and public configuration examples
+.github/         Repository workflows and contribution guidance
 ```
 
 ## Contributing
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Work on a focused branch, preserve existing lesson routes, run lint and build, and submit a pull request with a concise summary.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Work on a focused branch, preserve existing information routes, run lint and build, and submit a pull request with a concise summary.
 
 ## Security and ownership
 
