@@ -8,7 +8,7 @@ const comparison = [
     eyebrow: 'ON YOUR COMPUTER',
     description: 'The version-control tool that remembers how your project changes over time.',
     points: ['Track edits and snapshots', 'Create branches to experiment safely', 'Review history and restore earlier work'],
-    icon: Code2,
+    icon: Cloud,
     tone: 'text-emerald-300',
     surface: 'bg-emerald-400/10',
   },
