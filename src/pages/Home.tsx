@@ -7,7 +7,6 @@ import {
   GitBranch,
   GitCommitHorizontal,
   GitPullRequest,
-  FolderGit2,
   Search,
   ShieldCheck,
   Terminal,
